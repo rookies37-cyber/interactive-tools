@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>互動工具集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e9edf4;
+        --card: #ffffff;
+        --ink: #14161f;
+        --ink-2: #4a5064;
+        --line: #d7dce8;
+        --url-bg: #f2f4f9;
+        --header-bg: #14161f;
+        --header-ink: #f5f7fc;
+        --header-ink-2: #b9c0d4;
+        --shadow: 0 10px 30px rgba(20, 22, 31, 0.10);
+        --brand: #d9480f;
+        --brand-soft: #fff1e8;
+        --voice: #6d28d9;
+        --voice-soft: #f1eafd;
+        --plane: #0369a1;
+        --plane-soft: #e6f3fb;
+        --ar: #0f766e;
+        --ar-soft: #e2f4f1;
+        --particle: #be185d;
+        --particle-soft: #fbe7f1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1017;
+          --card: #171b26;
+          --ink: #f0f3fa;
+          --ink-2: #a7aec2;
+          --line: #2a3042;
+          --url-bg: #10141f;
+          --header-bg: #171b26;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          --brand: #ff8a4c;
+          --brand-soft: #2b1d13;
+          --voice: #b794f6;
+          --voice-soft: #241a3d;
+          --plane: #56b6e8;
+          --plane-soft: #122836;
+          --ar: #3ec9b8;
+          --ar-soft: #0f2b28;
+          --particle: #f472b6;
+          --particle-soft: #33131f;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, a.btn { min-height: 3rem; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        margin: 0 -16px;
+        padding: 34px 20px 26px;
+        position: relative;
+        overflow: hidden;
+      }
+      header::before {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,.16) 1.5px, transparent 1.6px);
+        background-size: 22px 22px;
+        mask-image: linear-gradient(115deg, transparent 42%, #000 100%);
+        -webkit-mask-image: linear-gradient(115deg, transparent 42%, #000 100%);
+        pointer-events: none;
+      }
+      .scan-corner {
+        position: absolute; width: 34px; height: 34px;
+        border: 4px solid #ffb020; pointer-events: none;
+      }
+      .scan-corner.tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+      .scan-corner.br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; border-color: #3ec9b8; }
+      header h1 {
+        margin: 0; font-size: clamp(2.1rem, 8vw, 3.4rem); font-weight: 900;
+        letter-spacing: .04em; line-height: 1.15; position: relative;
+      }
+      header p.lead {
+        margin: 10px 0 0; font-size: 1.02rem; color: var(--header-ink-2);
+        max-width: 34em; position: relative;
+      }
+      header p.lead strong { color: var(--header-ink); }
+      .how {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; position: relative;
+      }
+      .how span {
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
+        padding: 6px 13px 6px 8px; font-size: .88rem; font-weight: 500;
+      }
+      .how b {
+        display: inline-grid; place-items: center;
+        width: 22px; height: 22px; border-radius: 50%;
+        background: #ffb020; color: #14161f; font-size: .8rem; font-weight: 900;
+      }
+      .how span:nth-child(2) b { background: #b794f6; }
+      .how span:nth-child(3) b { background: #3ec9b8; }
+
+      /* ---------- Cards ---------- */
+      .grid {
+        display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px;
+      }
+      @media (min-width: 760px) {
+        .grid { grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+        header { border-radius: 0 0 26px 26px; padding: 46px 40px 34px; }
+      }
+      .card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 22px; box-shadow: var(--shadow);
+        padding: 22px 20px 20px; display: flex; flex-direction: column;
+        position: relative; overflow: hidden;
+      }
+      .card::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+        background: var(--accent);
+      }
+      .card-head { display: flex; align-items: flex-start; gap: 14px; }
+      .icon {
+        flex: 0 0 auto; width: 54px; height: 54px; border-radius: 16px;
+        background: var(--accent-soft); color: var(--accent);
+        display: grid; place-items: center;
+      }
+      .icon svg { width: 30px; height: 30px; }
+      .card-head h2 { margin: 2px 0 0; font-size: 1.42rem; font-weight: 900; line-height: 1.25; }
+      .num {
+        margin-left: auto; font-size: 1.5rem; font-weight: 900; line-height: 1;
+        color: var(--accent); opacity: .35; font-variant-numeric: tabular-nums;
+      }
+      .desc { margin: 12px 0 0; color: var(--ink-2); font-size: .98rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .tag {
+        font-size: .8rem; font-weight: 700; color: var(--accent);
+        background: var(--accent-soft); border-radius: 999px; padding: 3px 11px;
+      }
+
+      .qr-zone {
+        margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      }
+      .qr-tile {
+        background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+        padding: 14px; line-height: 0;
+      }
+      .qr-tile img { width: 176px; height: 176px; display: block; }
+      .qr-cap { font-size: .85rem; color: var(--ink-2); font-weight: 500; }
+
+      .url {
+        margin-top: 16px; background: var(--url-bg); border: 1px dashed var(--line);
+        border-radius: 12px; padding: 11px 13px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: .86rem; line-height: 1.5; word-break: break-all;
+        user-select: all; -webkit-user-select: all; cursor: text;
+      }
+
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        border-radius: 14px; font-size: 1rem; font-weight: 700; font-family: inherit;
+        padding: 12px 10px; cursor: pointer; text-decoration: none;
+        transition: transform .08s ease, filter .15s ease, background .15s ease, color .15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
+      .btn-open { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
+      @media (prefers-color-scheme: dark) { .btn-open { color: #10131c; } }
+      .btn-open:hover { filter: brightness(1.08); }
+      .btn-copy { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+      .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+      .btn-copy.copied { background: #15803d; border-color: #15803d; color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .btn-copy.copied { background: #22c55e; border-color: #22c55e; color: #0b1512; }
+      }
+      .btn:focus-visible, .url:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      footer {
+        margin-top: 26px; color: var(--ink-2); font-size: .9rem; text-align: center;
+        padding: 0 8px;
+      }
+      footer p { margin: 4px 0; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+        background: #14161f; color: #f5f7fc; border: 1px solid rgba(255,255,255,.25);
+        padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: .95rem;
+        box-shadow: 0 12px 32px rgba(0,0,0,.35); z-index: 50; max-width: calc(100vw - 32px);
+        text-align: center; transition: opacity .22s ease, transform .22s ease;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .toast { transition: none; }
+      }
+      @media print {
+        body { background: #fff; }
+        .actions, .toast, .how { display: none; }
+        .card { box-shadow: none; break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="scan-corner tr" aria-hidden="true"></span>
+        <span class="scan-corner br" aria-hidden="true"></span>
+        <h1>互動工具集</h1>
+        <p class="lead">五個公開的互動工具，<strong>掃 QR Code 或點按鈕即可開始，不需登入</strong>。也可以複製網址，貼給其他人一起玩。</p>
+        <div class="how" aria-label="使用方式">
+          <span><b>1</b>掃 QR Code</span>
+          <span><b>2</b>或點「開啟工具」</span>
+          <span><b>3</b>複製網址分享</span>
+        </div>
+      </header>
+
+      <main class="grid">
+
+        <!-- 1 品牌挑戰賽 -->
+        <section class="card" style="--accent: var(--brand); --accent-soft: var(--brand-soft)" aria-labelledby="t-brand">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/></svg>
+            </div>
+            <h2 id="t-brand">品牌挑戰賽</h2>
+            <span class="num" aria-hidden="true">01</span>
+          </div>
+          <p class="desc">五階段品牌 Logo 辨識闖關遊戲，看你認得多少品牌。</p>
+          <div class="tags"><span class="tag">五階段闖關</span><span class="tag">Logo 辨識</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQMAAACffoKcAAAABlBMVEUUFh/////aRPq7AAACC0lEQVR42u2cMXLDMAwEMfmA/v9L/oCJhxJwIJkUSgEWq3Eh21wXmhv4cAJl/d3RDBAQEBDwN9D8uNKv/by9P1yXtS97eQACvjyGJl2codX20eQQ6vg8LUOrgEVaHdVynEQVHRW1PWtkGVoFPEKrd+WMkqvfolXAU7Tq5499jUqLVgFP8qsu1Gi+WsgYvwpYrFVp8P96kQMAVmtVD//Hd9fqZiCHXVxVwDq/Kpr0equZQFqDVgGL6mqct+QNNm/prQDLPUAzvVFla9DapcNCq4BVvZX8+98qfRIAtaz0VoAneIC7lvaUtU6l1W0AWgWs0WrLQvW66jew8jlaBSz0AGvmPyUD0WTdky1cVcAiv6qBwFJL1xuvaBWwUqs7G6BlNg0HolXAEq1eqbTGbICOB0hjhVYBK3urvkxY6diqJFcPwlUFrMsBrj5PArhx9bg1EK4qYIVW191VLezBxtDiAQAL/eqV77R68t9zJuCL0SpgkVaTZTWbLKvOY5OvAtbnAFmc06xgpAHUVcADtKqy1D2t3lWFv0WrgHW91TTIOvkBNavUVcAT9ltNhXS7y5W6CnjEPtYrJlViEsBselAAWgUs9quy2zrNr4ofYCYQ8Dit5nHB6T4sWgWs1+rVt37V1UsOAHiIX908JcDybizmVwHPyAGk0w+55qkVcgBAOyFf5UHKgICAgP8DvwHO1CzMxLB+5wAAAABJRU5ErkJggg==" width="176" height="176"
+                   alt="品牌挑戰賽 QR Code，掃描開啟 https://rookies37-cyber.github.io/brand-challenge/" />
+            </div>
+            <span class="qr-cap">掃描開啟品牌挑戰賽</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="品牌挑戰賽網址">https://rookies37-cyber.github.io/brand-challenge/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/brand-challenge/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/brand-challenge/" data-name="品牌挑戰賽">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2 即時擴音變聲器 -->
+        <section class="card" style="--accent: var(--voice); --accent-soft: var(--voice-soft)" aria-labelledby="t-voice">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg>
+            </div>
+            <h2 id="t-voice">即時擴音變聲器</h2>
+            <span class="num" aria-hidden="true">02</span>
+          </div>
+          <p class="desc">對手機講話即時變聲大聲播出，八種聲音效果任你換。</p>
+          <div class="tags"><span class="tag">八種聲音效果</span><span class="tag">需允許麥克風</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQMAAACffoKcAAAABlBMVEUUFh/////aRPq7AAACFUlEQVR42u2cS27DMAxEiV7A978lb6CikU0OZbcLowC1eEYQGInexhjQw49k493lBggICAj4G2hxHdcvx5jf8+enZV/28gIEfHmFMvNmKt9/NBmiXZehVcAmrc5oeYozoui89/wrlqFVwH6tRqRVMyD/olXArbSacfVzE7pFq4D7+NXzl0uxiwfArwI2a1US/L8+1AEAu7WqV7z6w7U+LkOrgJ1+VVUaTkBqAmUNWgVsiqtRrTr16alVtQpZdEWrgE1+NRMocbBroXVIhoVWAbtyq4irx8jQ6rZYVnIrwB3iaulPSQ8ryqrhENAqYJtf9ZsdHdK38kzBJNjyVAF7cqt8+0cjwC29waj2AL8K2KrVtcoqsVSHA8mtADv96lH1aRlCcyzwql/RYwXs12odqSo9ghAq9VXA9jpADK54TbjUr1p6WrQK2BVXS3f1Nmud5dYsHfBUAdu0mm9/lzarBFX8KuAWHiAmAUZts9ZZa/wqYH9cNVuGADPAjrIxkPoqYHMdQPeumq3z1cdgJhBwF61qYuWlLJBFADOJrjxVwAat3vcF5LeVzVYy08JTBezJrdSj5ozK0+kBRs0KcAcPUM+y0EmAtauFVgH76gBlbFX2Bi6HWTETCLiRVtey/20HFloF3OPcFU2sHre14lcBtzgn0EvTKoqu6+kBaBWwuw4gb3mNormYvhVgo1Y5SBkQEBDw/8BvGOMqsDT3b+EAAAAASUVORK5CYII=" width="176" height="176"
+                   alt="即時擴音變聲器 QR Code，掃描開啟 https://rookies37-cyber.github.io/voice-changer/" />
+            </div>
+            <span class="qr-cap">掃描開啟即時擴音變聲器</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="即時擴音變聲器網址">https://rookies37-cyber.github.io/voice-changer/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/voice-changer/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/voice-changer/" data-name="即時擴音變聲器">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3 飛機射擊遊戲 -->
+        <section class="card" style="--accent: var(--plane); --accent-soft: var(--plane-soft)" aria-labelledby="t-plane">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6 5 13l7-1.6L19 13 12 6Z"/><path d="M9.5 15.5 7 20l5-2 5 2-2.5-4.5"/></svg>
+            </div>
+            <h2 id="t-plane">飛機射擊遊戲</h2>
+            <span class="num" aria-hidden="true">03</span>
+          </div>
+          <p class="desc">身體姿態控制：頭部換航道、兩手舉起超過腰部射擊、兩手高舉超過頭部放大絕招。</p>
+          <div class="tags"><span class="tag">身體姿態控制</span><span class="tag">需允許鏡頭</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQMAAACffoKcAAAABlBMVEUUFh/////aRPq7AAACDUlEQVR42u2cQY7DMAhF0Vwg97+lb+CZKjZ8aLqpRsKLF0VZpH0b64kAJrH53TEMEBAQEPATaH5c8+983dnX+/b73+b4sS8PQMAvDzdzyann/lU1Xv/HVcAmV5ONYwfP+RRmL1wFPMLViLQjQu6D0rgKeEBcjWf9jq6RHuAq4DH5aig6ao5KvgrY72ruA3w86QMAdruqRzzoS5JwlWYXqwrYlq/e5f+63q3XsZKBqLPiJqsK2BNXtVsVcm51PVWIJBZXARtd1Sg6rFZbpRbDVcDGHKBIuwNp7OGmZIBVBexx1feqVpnv9dSQm57Q4ipgt6teWLmoOiQQSSx9AMDG/uo1U6WvrQAz1XVXYawqYHcfIOtaHv1uNa4Ctrlqtf9fh2OHRFdcBexyVdr+eqd0BmLLgNoKsNHVGaI+FFkzNQqIq4CNtVUE0jy2GmWXWSqvcBWwxdVrpub/+wCAZ7D+ygCuAva5+jBWnaNu3iNgVQHb+gC6tWr53VUdZSEHADyoD5Cf+9p6tZgQYFUBe3IAbU/F1qrMrmidhauA57wXUAattRuAq4CdcdUibOo1Bq3LphWuAh7y3ZWcxOrTf5lMbQV4wvcBNJa6pSMFXuIq4DnfXakjrGb6YiBxFfAQV8teQHwjSBMGXAXszldVTh2vKq+34Cpgfx9A2qqauNatWFwF7HCVDykDAgIC/h/4C/fhQbcw9mEOAAAAAElFTkSuQmCC" width="176" height="176"
+                   alt="飛機射擊遊戲 QR Code，掃描開啟 https://rookies37-cyber.github.io/plane-shooter/" />
+            </div>
+            <span class="qr-cap">掃描開啟飛機射擊遊戲</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="飛機射擊遊戲網址">https://rookies37-cyber.github.io/plane-shooter/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/plane-shooter/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/plane-shooter/" data-name="飛機射擊遊戲">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 網頁 AR 圖片追蹤 -->
+        <section class="card" style="--accent: var(--ar); --accent-soft: var(--ar-soft)" aria-labelledby="t-ar">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="m12 8.5 3.2 1.8v3.4L12 15.5l-3.2-1.8v-3.4L12 8.5Z"/><path d="M12 12v3.5M8.8 10.3 12 12l3.2-1.7"/></svg>
+            </div>
+            <h2 id="t-ar">網頁 AR 圖片追蹤</h2>
+            <span class="num" aria-hidden="true">04</span>
+          </div>
+          <p class="desc">開啟鏡頭掃描目標圖，虛擬內容出現在真實畫面中。</p>
+          <div class="tags"><span class="tag">AR 掃描</span><span class="tag">需允許鏡頭</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQMAAADz9wcJAAAABlBMVEUUFh/////aRPq7AAABt0lEQVR42u2cQW7EIAxFrV4g97+lb0A7mfCxmWxiWLTqi6IRQrwN+rK/DRlrTx83EBAQkN+GmJ7jNXf9mt0v8C97/ID8Z8Qkqmvgfb4r9mcyL2CTQSoae8eoFMHOIPaeTAvQGMi6xo6Qef1jARoDWdSYUmR2aGgMZJcfu2ZOPyaZ4cdAVjVmSU43L3UlyJrG5m5G92Aa5wVsMkgpV55yGpbMTflxVhoaA6lqTB5M7YuRSY8WghubDFLxY9LSPPZUAhDHQIp+TK0wTx0MtSxiyYnGQIp15dFSaanAJW82BmwySMmPtRZPJ/WOFInnB1mMY5Z7rT2HjnTp1gdsMshzP9ZazIxzRSnVOX4MpO75deNimHyZsaBDNAZSjmPzFbJoyUIQI1eClD2/haPwzyu1KdyhMZAVP5b1FqtOxTc0BlLsXXgoLXtDLF69HlUnGgOpxbGQFvPp5HxNEY2BVOKYjWA1DsePuSVLXQmy6x5sLC1TW4NcCbLrPr9nz68Qx1kSyA6NWfyy8ta8oTGQxTgW27D5dInvkkD2fCee5DSUhucH2VVXxtsXOq+krgRZ1Bj/QgMCAvKXkW90c2s36iuQLQAAAABJRU5ErkJggg==" width="176" height="176"
+                   alt="網頁 AR 圖片追蹤 QR Code，掃描開啟 https://rookies37-cyber.github.io/web-ar/" />
+            </div>
+            <span class="qr-cap">掃描開啟網頁 AR 圖片追蹤</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="網頁 AR 圖片追蹤網址">https://rookies37-cyber.github.io/web-ar/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/web-ar/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/web-ar/" data-name="網頁 AR 圖片追蹤">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5 分子凝聚特效 -->
+        <section class="card" style="--accent: var(--particle); --accent-soft: var(--particle-soft)" aria-labelledby="t-particle">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5.2" cy="6.8" r="1.5"/><circle cx="18.6" cy="6.2" r="1.8"/><circle cx="5.8" cy="17.8" r="1.8"/><circle cx="18.2" cy="17.4" r="1.4"/><path d="M12 3.2v1.6M3.4 12H5M19 12h1.6M12 19.2v1.6"/></svg>
+            </div>
+            <h2 id="t-particle">分子凝聚特效</h2>
+            <span class="num" aria-hidden="true">05</span>
+          </div>
+          <p class="desc">開啟鏡頭，分子凝聚成人像造型（全身、半身、頭部或手掌），無人時游移如星雲。</p>
+          <div class="tags"><span class="tag">分子凝聚</span><span class="tag">需允許鏡頭</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACEUlEQVR42u2cS27DMAxEiV5A97+lbuB+7JBD2e0iKDBaPCEIEscvC2NADynScby3ZgACAgIC/gZGrvFz5PVvX1/Pw0+nfcSbCxDwzXVqMsV5avKU8bdWhxzX09AqoEmrZ7S8XvGKohJm86dLwGgVcAetDrEHr0iLVgH3jKv5flmCuZ6GVgHtfrVu/Zl8zcCvAu6iVUnw/3pRBwB0a1XXecevQDojzUAvdnFVAX1+NTU5K96uRYA6h6sKaNPq5VFn8wYPX8mtAK1+tXKrUbd+DartV+IqoDG3GrXfetX/swIwQ10BuRWg2QNIGqUFAe0EyGCLVgFtdYAeUVOZWQpYPqNVQG99VeNqu90fUhzILiy0CmjUampyHEtcXd/RKqA9rmanSlRupWWB9LdoFdDjV6XsXxtYfV9VEyu0Cuitr+oUQNx6q5o9wAMAGvsBbsX/S6Iz1ABI6YCrCujTqlQAWp1Kki/8KqDZAwyZsYpQp6otrLrTilYBvVpdhwJm68TGrwJuodXRpwPGce8VpA4AuINWM2YuI1f1rAARLXEVcJO5gIqfue5tgWgV0BJXRZMPuf+o51rgVwH9HqA71Zb+d8tKXAW01wGWp1W0/tVlsxWtAu6kVW1qjfuWK1oFtGtV9lVDO1v6ODZaBbT71aU3QKexeh8LVxXQXAfQ/VZ9UlANszAXAOjTKg9SBgQEBPw/8BNXTxkcmEXUAwAAAABJRU5ErkJggg==" width="176" height="176"
+                   alt="分子凝聚特效 QR Code，掃描開啟 https://rookies37-cyber.github.io/particle-effect/" />
+            </div>
+            <span class="qr-cap">掃描開啟分子凝聚特效</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="分子凝聚特效網址">https://rookies37-cyber.github.io/particle-effect/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/particle-effect/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/particle-effect/" data-name="分子凝聚特效">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>課堂或活動投影時，把這一頁放大，參加者掃 QR Code 就能直接開始。</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function markCopied(btn, name) {
+          var label = btn.querySelector('span');
+          var original = label.textContent;
+          btn.classList.add('copied');
+          label.textContent = '已複製 ✓';
+          showToast('已複製「' + name + '」網址，可貼給其他人');
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            label.textContent = original;
+          }, 2200);
+        }
+
+        var buttons = document.querySelectorAll('[data-copy]');
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy');
+            var name = btn.getAttribute('data-name') || '工具';
+            function fail() {
+              if (fallbackCopy(text)) { markCopied(btn, name); }
+              else { showToast('複製失敗，請長按上方網址手動複製'); }
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () {
+                markCopied(btn, name);
+              }, fail);
+            } else {
+              fail();
+            }
+          });
+        });
+
+        // Tap a URL to select the whole thing for manual copying.
+        var urls = document.querySelectorAll('.url');
+        Array.prototype.forEach.call(urls, function (el) {
+          el.addEventListener('click', function () {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
