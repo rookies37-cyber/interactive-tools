@@ -32,6 +32,8 @@
         --ar-soft: #e2f4f1;
         --particle: #be185d;
         --particle-soft: #fbe7f1;
+        --fireworks: #b45309;
+        --fireworks-soft: #fdf0dd;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -53,6 +55,8 @@
           --ar-soft: #0f2b28;
           --particle: #f472b6;
           --particle-soft: #33131f;
+          --fireworks: #fbbf24;
+          --fireworks-soft: #33270e;
         }
       }
       * { box-sizing: border-box; }
@@ -224,7 +228,7 @@
         <span class="scan-corner tr" aria-hidden="true"></span>
         <span class="scan-corner br" aria-hidden="true"></span>
         <h1>互動工具集</h1>
-        <p class="lead">五個公開的互動工具，<strong>掃 QR Code 或點按鈕即可開始，不需登入</strong>。也可以複製網址，貼給其他人一起玩。</p>
+        <p class="lead">六個公開的互動工具，<strong>掃 QR Code 或點按鈕即可開始，不需登入</strong>。也可以複製網址，貼給其他人一起玩。</p>
         <div class="how" aria-label="使用方式">
           <span><b>1</b>掃 QR Code</span>
           <span><b>2</b>或點「開啟工具」</span>
@@ -383,6 +387,37 @@
               開啟工具
             </a>
             <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/particle-effect/" data-name="分子凝聚特效">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6 放煙火互動工具 -->
+        <section class="card" style="--accent: var(--fireworks); --accent-soft: var(--fireworks-soft)" aria-labelledby="t-fireworks">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="1.6"/><path d="M12 3v3M12 14v3M5 10h3M16 10h3M7.1 5.1l2.1 2.1M14.8 12.8l2.1 2.1M16.9 5.1l-2.1 2.1M9.2 12.8l-2.1 2.1"/><path d="M12 20.5c0-1.6.9-2.3.9-3.5"/></svg>
+            </div>
+            <h2 id="t-fireworks">放煙火互動工具</h2>
+            <span class="num" aria-hidden="true">06</span>
+          </div>
+          <p class="desc">點螢幕、鏡頭手勢（握拳張開、張開晃動連續施放）、麥克風喊「碰」施放煙火。</p>
+          <div class="tags"><span class="tag">三種施放方式</span><span class="tag">需允許鏡頭／麥克風</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACEElEQVR42u2cQY6DMBAER/sB//+X/CCbBDLTY8ge0ErtQyEOhLgvVsn0tAfice/YAiFChAgRfhNGHuO4/bzUvy6GbT9x80CI8ObxgjARHY+6KYg+L15/yTBYRehidV8tE8gEteDsw2AVoZ3VF6LvU5fcq2HMKsI1WH1b2YbrgFWEa/nVw6O+LxLOZBW/itDMqhT4f53kAAjdrF5mWcfSmpnAPIBZRehgdWcy+czH/edOywQOCbOK0OYB0qkqwzvGEaegFVYRujxA7kxJvqpx63Gnll9mFaHJA4xP/t+vM79KUMkBEDo9wKiQKuupc8OA4gqrCF3rqmb+2gaQTqCqLWorhO51tZjc2h5WmdghDV2witBYW23RQirxqHNhBasI7f0AH3SrvOoYixlgVhHa/Or0xM9rdQVBZoVwBQ8gC2wLVzVlHexbIVzFr2am2vjUbkBqK4RGvxptC0B/HmOq/GePFaGZ1fKlPcU6bVfBKsJV/GorqcQeTJuwsIrQlQMomRpYtUxA/QCsIrR4gDH1pvaUVVmttgFmFaHJA0yt1MJn22YN9lgRumurKCBrUR3SYSXVFqwiXOK7K7Id0D4N1ONWWEXoYlVr/4TzYnStrswqQjOr7bkfLVZt77nAKsIVWB3z5wdD3rymzwrhOn713LCqFRbvWyFcJwfQjwNMiFZWAKsIHazyIWWECBEi/D/hL2B+UQKO6uylAAAAAElFTkSuQmCC" width="176" height="176"
+                   alt="放煙火互動工具 QR Code，掃描開啟 https://rookies37-cyber.github.io/fireworks/" />
+            </div>
+            <span class="qr-cap">掃描開啟放煙火互動工具</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="放煙火互動工具網址">https://rookies37-cyber.github.io/fireworks/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/fireworks/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/fireworks/" data-name="放煙火互動工具">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               <span>複製網址</span>
             </button>
