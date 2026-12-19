@@ -42,6 +42,8 @@
         --face-soft: #e2f2e6;
         --globe: #0e7490;
         --globe-soft: #e0f2f7;
+        --translator: #a21caf;
+        --translator-soft: #fae8ff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -73,6 +75,8 @@
           --face-soft: #122b1a;
           --globe: #22d3ee;
           --globe-soft: #0c2a33;
+          --translator: #e879f9;
+          --translator-soft: #351233;
         }
       }
       * { box-sizing: border-box; }
@@ -244,7 +248,7 @@
         <span class="scan-corner tr" aria-hidden="true"></span>
         <span class="scan-corner br" aria-hidden="true"></span>
         <h1>互動實驗室</h1>
-        <p class="lead">十個公開的互動工具，<strong>掃 QR Code 或點按鈕即可開始，不需登入</strong>。也可以複製網址，貼給其他人一起玩。</p>
+        <p class="lead">十一個公開的互動工具，<strong>掃 QR Code 或點按鈕即可開始，不需登入</strong>。也可以複製網址，貼給其他人一起玩。</p>
         <div class="how" aria-label="使用方式">
           <span><b>1</b>掃 QR Code</span>
           <span><b>2</b>或點「開啟工具」</span>
@@ -557,6 +561,37 @@
               開啟工具
             </a>
             <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/digital-globe/" data-name="數位地球儀">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 11 即時翻譯對話 -->
+        <section class="card" style="--accent: var(--translator); --accent-soft: var(--translator-soft)" aria-labelledby="t-translator">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
+            </div>
+            <h2 id="t-translator">即時翻譯對話</h2>
+            <span class="num" aria-hidden="true">11</span>
+          </div>
+          <p class="desc">聽他說英文看中文翻譯，我說中文核對後唸出英文。</p>
+          <div class="tags"><span class="tag">中英雙向翻譯</span><span class="tag">需允許麥克風</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC4klEQVR4nO2cQW7bMBBF31QEsqSAHCBHkW4W9Ei9gXyUHCCAuAxA4XdBUpa6MYLaqlUMV7L4Fh8ghpz5Q9nEd8blx7dwcN555x/KJ6tjBLj0i7V3AS49tPlwjB7n78gHoMsAGCwBIhiAYDGGGRgmgPR6gB7nH8HX4Ewv5TTWBJj1oCkFSjiPB+px/l582P1ajOHXi6zEdCpPh+px/pF8J00xoylmbIxfpinmf6jH+b/lS/y2ImkxiJ9BpJBF6rFhBogC0hF6nL8/v5T0GOjE8PEie5/BRjpBCnAxM7P+KD3O349HmzGDNHfSFCVJGaDbEtOz6Xf+Jp9CrXDHKFE26bSG89zq3/EoPc7fkS8BW58kUQJ27qQJgChBzDDMncfv6Xgk5bq0w9yJQSr7M8NcZ7cTz6bf+RujxG9Zy3b0wub8BWkGSvX0bPqdvzHq4sWaS7EmVNetWROgydf3hHyAmAOkgC7jYsV1hi6LZIUx4mfzuZ5Nv/M3+RRgUMbGKJn1nRj0ZWZvkvQRoJoc+Rg9zt+Rr/7VpZ/FZTQgGSK9ykr8xlyQ6mQ9m37nb4zt+Vvq35Y1l4SKdvTK66MT8n/Wv61SWufLwnv9e1Ke5koCm4CNub4blEv8lprJ1/d8fMzlGk7pCr7PUD3Lt4x+9l3zLI/S4/wd+bW/32WDkMuFq3ZnRwZWuocihfx8+p2/Ma75VduVu2Y4q74rT55fnZFv/qRaG4GYNxO1K+jn71n5NX/eWc9Tq5Raa8Hz55Pybd9t1vNmojT5Z+Da5Pf1PRm/v7/RbXq91P5+tTY8fk/Jr6UvlA7v9cDdL7Kfv6fkd98vpB7BEkScEalWveVp+OX10fn4TX61afJf+7+rU+n93/+HN7OAJhbj8pY3FvVJ9Dt/Hbv4rd8vVENjd4nD71+dmK8NwZgpNzmm9KLypWjZsz/Cnn+0Hufvxe/y5zVNXu9UNusq13LY4/dkvPn/Mzjv/Gn536c1S4shOYA1AAAAAElFTkSuQmCC" width="176" height="176"
+                   alt="即時翻譯對話 QR Code，掃描開啟 https://rookies37-cyber.github.io/live-translator/" />
+            </div>
+            <span class="qr-cap">掃描開啟即時翻譯對話</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="即時翻譯對話網址">https://rookies37-cyber.github.io/live-translator/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/live-translator/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/live-translator/" data-name="即時翻譯對話">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               <span>複製網址</span>
             </button>
