@@ -40,6 +40,8 @@
         --fortune-soft: #fde8e8;
         --face: #166534;
         --face-soft: #e2f2e6;
+        --globe: #0e7490;
+        --globe-soft: #e0f2f7;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -69,6 +71,8 @@
           --fortune-soft: #331414;
           --face: #4ade80;
           --face-soft: #122b1a;
+          --globe: #22d3ee;
+          --globe-soft: #0c2a33;
         }
       }
       * { box-sizing: border-box; }
@@ -240,7 +244,7 @@
         <span class="scan-corner tr" aria-hidden="true"></span>
         <span class="scan-corner br" aria-hidden="true"></span>
         <h1>互動實驗室</h1>
-        <p class="lead">九個公開的互動工具，<strong>掃 QR Code 或點按鈕即可開始，不需登入</strong>。也可以複製網址，貼給其他人一起玩。</p>
+        <p class="lead">十個公開的互動工具，<strong>掃 QR Code 或點按鈕即可開始，不需登入</strong>。也可以複製網址，貼給其他人一起玩。</p>
         <div class="how" aria-label="使用方式">
           <span><b>1</b>掃 QR Code</span>
           <span><b>2</b>或點「開啟工具」</span>
@@ -522,6 +526,37 @@
               開啟工具
             </a>
             <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/face-reading/" data-name="看面相">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>複製網址</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 10 數位地球儀 -->
+        <section class="card" style="--accent: var(--globe); --accent-soft: var(--globe-soft)" aria-labelledby="t-globe">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5Z"/></svg>
+            </div>
+            <h2 id="t-globe">數位地球儀</h2>
+            <span class="num" aria-hidden="true">10</span>
+          </div>
+          <p class="desc">手指撥動地球，搜尋地點飛過去，即時查看氣象與地震資訊。</p>
+          <div class="tags"><span class="tag">手指撥動地球</span><span class="tag">即時氣象與地震</span></div>
+          <div class="qr-zone">
+            <div class="qr-tile">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACw0lEQVR4nO2cTW7bMBBG31QEspSBHKBHoW/QM/VIvYF1lNyAWgag8HVBUpKDBkYQRzGL4YKQ4LcYYPDNHymb+MiafnwIB+edd/5L+dnqOgNmFihP21ZXOMYe5+/MD5IkwWwG46vBbKYLixUoSpLSUfY4f2++ipOhZGP9PoHZCWAOFImfD7TH+Xvx4c27ABGLnxc0nYZD7XH+C/nx1Ypqp1NNvTDm77PH+U/zRb+tSRoELEHxJWQxP8viS8gwCpiPsMf5+/NLKY9hDth5fpKdWfULMJlVYT+k/c6/v0IVJ1AVOmYEdWuvh9nj/H15pNT6o5gG6QKUrfRMAFEZGCVdHs1+52+s4tsLg3QZqxurL9dNidoEu3874wOwBMFixJcnwRyypl9QSquYliAYsh1jj/P35alzKaCJWKoDq03YBRhcv93xSMpQWqO1140JSjpWGq7c/Wj2O3+bL12vSWmrqppqp58ZptNiTH6+0CG/q6+IqW5V06PqU1SmlluPZr/zN1YNvGlNs2P1ZSuicw3hpXt6NPudv7Fqhk1QWyMG1YaXobRGpciS+7dDvsXnUa2WSvuCudRc0fXbK78Lvi31rvVVidR1SOn+7ZKv8Zl1TMWoq3A9ZrYf3L+98WwdbhFxbZeGXc1Vx9Gu3w75vTh3XVGixuyiWvD5c59802WLxW9/WLsnj89d8lduXCeVJVyvWy2i3b/98bRY3LZ1vtFmWo27+PlCh/x6f0PAPGSLfwIGIRvl/vOQYX7OFtPzAfY4f19+dz5YxsxSZjeOZnvy/Nshf3U/px0jbJOONprE82+ffJtvtKnzzt270Qaef/8T3s7jq9l5DkgvT2L62cL199jj/Of4f32fgspNWYCYlvLg96865net73Rqn5atH6nYmcXqmeFj2u/8u2tfP6et3GpN8Drd8vsbXfLm/8/gvPPd8n8BO55xrCr/MQUAAAAASUVORK5CYII=" width="176" height="176"
+                   alt="數位地球儀 QR Code，掃描開啟 https://rookies37-cyber.github.io/digital-globe/" />
+            </div>
+            <span class="qr-cap">掃描開啟數位地球儀</span>
+          </div>
+          <p class="url" tabindex="0" aria-label="數位地球儀網址">https://rookies37-cyber.github.io/digital-globe/</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://rookies37-cyber.github.io/digital-globe/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              開啟工具
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://rookies37-cyber.github.io/digital-globe/" data-name="數位地球儀">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               <span>複製網址</span>
             </button>
